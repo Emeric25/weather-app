@@ -18,3 +18,76 @@
    Sesiunea 24:
    [ ] rândul „Cea mai caldă zi” (#cea-mai-calda): îngroșat, în culoarea accent
    ============================================================ */
+
+   /* Mobile-frist */
+
+   #azi {
+      background-color: var(--culoare-cer);
+      border: 1px solid var(--culoare-bordura);
+      border-radius: 12px;
+      padding: 32px 16px;
+      text-align: center;
+   }
+
+   #azi-oras {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--culoare-text);
+   }
+
+   #azi-data {
+      font-size: 0.9rem;
+      color: var(--culoare-text-slab);
+      margin-bottom: 24px;
+   }
+
+   .azi-vreme {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+   }
+
+   .azi-emoji {
+      font-size: 4rem;
+      line-height: 1;
+   }
+
+   .azi-temperatura {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--culoare-text);
+      line-height: 1;
+   }
+
+   #azi-descriere {
+      font-size: 1.1rem;
+      color: var(--culoare-text);
+      margin-bottom: 8px;
+   }
+
+   .azi-minmax {
+      font-size: 1.1rem;
+      color: var(--culoare-text-slab);
+   }
+
+   /* Laptop */
+
+   @media (min-width: 700px) {
+      #azi {
+         padding: 40px 32px;
+      }
+
+      #azi-oras {
+         font-size: 1.8rem;
+      }
+
+      .azi-emoji {
+         font-size: 5rem;
+      }
+
+      .azi-temperatura {
+         font-size: 5rem;
+      }
+   }
