@@ -22,3 +22,71 @@
    [ ] titlul și butonul #unitate pe același rând: titlul la stânga, butonul la dreapta
    [ ] butonul: margine, colțuri rotunjite, hover cu accent
    ============================================================ */
+h2 {
+  margin-bottom: 20px;
+}
+#zile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.card-zi {
+  flex: 1 1 120px;
+  min-width: 120px;
+  box-sizing: border-box;
+  padding: 16px 12px;
+  background-color: var(--culoare-card);
+  border: 1px solid var(--culoare-bordura);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card-zi:hover {
+  border-color: coral;
+}
+
+.card-zi h3 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--culoare-text);
+}
+
+.card-zi .iconita {
+  margin: 12px 0;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.card-zi p:last-child {
+  margin: 0;
+}
+
+.card-zi .maxim {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card-zi .minim {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--culoare-text-slab);
+}
+
+@media (width < 700px) {
+  #zile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #zile > .card-zi {
+    box-sizing: border-box;
+    flex: 1 1 calc((100% - 12px) / 2);
+  }
+
+  #zile > .card-zi:last-child {
+    flex-basis: 100%;
+  }
+}
