@@ -1,0 +1,24 @@
+/* ============================================================
+   PERSOANA 3: prognoza pe 5 zile
+
+   Etapa 2 · stilul pentru telefon (mobile-first):
+   [ ] titlul „Următoarele 5 zile”, cu spațiu sub el
+   [ ] cardurile de zi în același container (#zile), cu display: flex și flex-wrap: wrap
+   [ ] spațiu între carduri (gap)
+   [ ] fiecare card ocupă cel puțin 120px, dar se întinde dacă are loc (flex: 1 1 120px)
+   [ ] card alb, margine subțire, colțuri rotunjite, conținut centrat
+   [ ] numele zilei: scris cu litere mari, mic, culoare discretă
+   [ ] iconița: mare, cu spațiu deasupra și dedesubt
+   [ ] temperatura maximă îngroșată, iar minima lângă ea, discretă
+   [ ] când treci cu mouse-ul peste card, marginea devine coral (:hover)
+
+   Etapa 3 · ecran lat, @media (min-width: 700px):
+   [ ] cele 5 carduri pe un singur rând (flex-wrap: nowrap)
+
+   Culorile sunt în baza.css, ca variabile: var(--culoare-card) etc.
+   Cum arată pagina: vezi SPECIFICATIE.md și pozele din images/.
+
+   Sesiunea 24:
+   [ ] titlul și butonul #unitate pe același rând: titlul la stânga, butonul la dreapta
+   [ ] butonul: margine, colțuri rotunjite, hover cu accent
+   ============================================================ */

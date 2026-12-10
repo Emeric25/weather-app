@@ -1,0 +1,20 @@
+/* ============================================================
+   PERSOANA 2: cardul „Azi”
+
+   Etapa 2 · stilul pentru telefon (mobile-first):
+   [ ] card cu fundal albastru deschis (var(--culoare-cer)), margine subțire și colțuri rotunjite
+   [ ] tot conținutul centrat (text-align)
+   [ ] orașul scris mare; data, mai mică și într-o culoare mai discretă
+   [ ] iconița și temperatura una lângă alta, pe același rând (display: flex), amândouă foarte mari
+   [ ] descrierea sub ele, apoi minimul și maximul, într-o culoare discretă
+
+   Etapa 3 · ecran lat, @media (min-width: 700px):
+   [ ] padding mai mare în card
+   [ ] iconița și temperatura și mai mari
+
+   Culorile sunt în baza.css, ca variabile: var(--culoare-cer) etc.
+   Cum arată pagina: vezi SPECIFICATIE.md și pozele din images/.
+
+   Sesiunea 24:
+   [ ] rândul „Cea mai caldă zi” (#cea-mai-calda): îngroșat, în culoarea accent
+   ============================================================ */

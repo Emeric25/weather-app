@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vremea · Weather App</title>
+  <link rel="stylesheet" href="css/baza.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/azi.css">
+  <link rel="stylesheet" href="css/prognoza.css">
+
+  <!-- JavaScript: fișierele sunt pregătite, dar goale. Le scrieți în sesiunile 23 și 24.
+       „defer” = browserul le rulează abia după ce a citit toată pagina.
+       Ordinea contează: app.js trebuie să fie ultimul. -->
+  <script src="js/validare.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/randare.js" defer></script>
+  <script src="js/stari.js" defer></script>
+  <script src="js/cautare.js" defer></script>
+  <script src="js/stocare.js" defer></script>
+  <script src="js/filtrare.js" defer></script>
+  <script src="js/gasire.js" defer></script>
+  <script src="js/conversie.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSOANA 1: header, formular, mesaje, footer
+       Stil în: css/header.css
+       De scris aici, în <header>:
+         - logo
+         - formular cu label, câmp de text și butonul „Caută”
+         - un mesaj de eroare și un mesaj de stare, sub formular
+       Id-uri obligatorii (JavaScript le caută după nume):
+         formular-oras · camp-oras · eroare-oras · stare
+       Sesiunea 24 (mai târziu): recente (lista de orașe), filtru-zile (select), rezultat-filtru
+       Nu uita: footerul de mai jos e tot al tău.
+       ============================================================ -->
+  <header>
+
+  </header>
+
+  <main class="continut">
+
+    <!-- ============================================================
+         PERSOANA 2: cardul „Azi”
+         Stil în: css/azi.css
+         De scris aici, în <section>:
+           - orașul, data, iconița, temperatura, descrierea, minim și maxim
+         Id-uri obligatorii:
+           azi-oras · azi-data · azi-icoana · azi-temp · azi-descriere · azi-min · azi-max
+         Sesiunea 24 (mai târziu): cea-mai-calda
+         ============================================================ -->
+    <section id="azi">
+
+    </section>
+
+    <!-- ============================================================
+         PERSOANA 3: prognoza pe 5 zile
+         Stil în: css/prognoza.css
+         De scris aici, în <section>:
+           - titlul „Următoarele 5 zile”
+           - un <div id="zile"> cu 5 carduri de zi (nume, iconiță, maxim, minim)
+         Id-uri obligatorii: zile
+         Sesiunea 24 (mai târziu): unitate (butonul °C / °F)
+         ============================================================ -->
+    <section id="prognoza">
+
+    </section>
+
+  </main>
+
+  <!-- PERSOANA 1: footerul (o linie cu sursa datelor și numele proiectului) -->
+  <footer>
+
+  </footer>
+
+</body>
+</html>
