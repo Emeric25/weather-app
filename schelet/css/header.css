@@ -1,0 +1,25 @@
+/* ============================================================
+   PERSOANA 1: header, formular, mesaje, footer
+
+   Etapa 2 · stilul pentru telefon (mobile-first):
+   [ ] header cu fundal închis și text deschis
+   [ ] logo-ul, apoi formularul, unul sub altul
+   [ ] formularul pe un rând: câmpul ia tot spațiul liber, butonul rămâne la dreapta (display: flex)
+   [ ] eticheta (label) rămâne în HTML, dar o ascunzi din vedere:
+       position: absolute; width: 1px; height: 1px; overflow: hidden
+   [ ] câmpul de text și butonul: padding, colțuri rotunjite, buton coral
+   [ ] butonul se schimbă când treci cu mouse-ul peste el (:hover)
+   [ ] mesajul de eroare și cel de stare: culori diferite, ca să se deosebească
+   [ ] footer centrat, cu text mic și discret
+
+   Etapa 3 · ecran lat, @media (min-width: 700px):
+   [ ] logo-ul și formularul pe același rând, formularul în dreapta (flex-direction: row)
+   [ ] formularul are o lățime fixă, de aproximativ 420px
+
+   Sesiunea 24 · orașele recente și filtrul:
+   [ ] stil de pastilă pentru butoanele din #recente (.recent): margine rotunjită, hover cu accent
+   [ ] rândul cu filtrul (eticheta, select-ul și rezultatul) pe un rând, cu rezultatul scris îngroșat
+
+   Culorile sunt în baza.css, ca variabile: var(--culoare-accent) etc.
+   Cum arată pagina: vezi SPECIFICATIE.md și pozele din images/.
+   ============================================================ */
