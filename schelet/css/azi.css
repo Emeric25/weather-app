@@ -30,7 +30,7 @@
    }
 
    #azi-oras {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--culoare-text);
    }
@@ -50,12 +50,12 @@
    }
 
    .azi-emoji {
-      font-size: 4rem;
+      font-size: 3rem;
       line-height: 1;
    }
 
    .azi-temperatura {
-      font-size: 4rem;
+      font-size: 3rem;
       font-weight: 700;
       color: var(--culoare-text);
       line-height: 1;
