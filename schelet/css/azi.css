@@ -2,15 +2,15 @@
    PERSOANA 2: cardul „Azi”
 
    Etapa 2 · stilul pentru telefon (mobile-first):
-   [ ] card cu fundal albastru deschis (var(--culoare-cer)), margine subțire și colțuri rotunjite
-   [ ] tot conținutul centrat (text-align)
-   [ ] orașul scris mare; data, mai mică și într-o culoare mai discretă
-   [ ] iconița și temperatura una lângă alta, pe același rând (display: flex), amândouă foarte mari
-   [ ] descrierea sub ele, apoi minimul și maximul, într-o culoare discretă
+   [x] card cu fundal albastru deschis (var(--culoare-cer)), margine subțire și colțuri rotunjite
+   [x] tot conținutul centrat (text-align)
+   [x] orașul scris mare; data, mai mică și într-o culoare mai discretă
+   [x] iconița și temperatura una lângă alta, pe același rând (display: flex), amândouă foarte mari
+   [x] descrierea sub ele, apoi minimul și maximul, într-o culoare discretă
 
    Etapa 3 · ecran lat, @media (min-width: 700px):
-   [ ] padding mai mare în card
-   [ ] iconița și temperatura și mai mari
+   [x] padding mai mare în card
+   [x] iconița și temperatura și mai mari
 
    Culorile sunt în baza.css, ca variabile: var(--culoare-cer) etc.
    Cum arată pagina: vezi SPECIFICATIE.md și pozele din images/.
@@ -18,3 +18,76 @@
    Sesiunea 24:
    [ ] rândul „Cea mai caldă zi” (#cea-mai-calda): îngroșat, în culoarea accent
    ============================================================ */
+
+   /* Mobile-frist */
+
+   #azi {
+      background-color: var(--culoare-cer);
+      border: 1px solid var(--culoare-bordura);
+      border-radius: 12px;
+      padding: 32px 16px;
+      text-align: center;
+   }
+
+   #azi-oras {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--culoare-text);
+   }
+
+   #azi-data {
+      font-size: 0.9rem;
+      color: var(--culoare-text-slab);
+      margin-bottom: 24px;
+   }
+
+   .azi-vreme {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+   }
+
+   .azi-emoji {
+      font-size: 3rem;
+      line-height: 1;
+   }
+
+   .azi-temperatura {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--culoare-text);
+      line-height: 1;
+   }
+
+   #azi-descriere {
+      font-size: 1.1rem;
+      color: var(--culoare-text);
+      margin-bottom: 8px;
+   }
+
+   .azi-minmax {
+      font-size: 1.1rem;
+      color: var(--culoare-text-slab);
+   }
+
+   /* Laptop */
+
+   @media (min-width: 700px) {
+      #azi {
+         padding: 40px 32px;
+      }
+
+      #azi-oras {
+         font-size: 1.8rem;
+      }
+
+      .azi-emoji {
+         font-size: 5rem;
+      }
+
+      .azi-temperatura {
+         font-size: 5rem;
+      }
+   }
