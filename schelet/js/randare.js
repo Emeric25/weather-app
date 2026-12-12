@@ -38,8 +38,27 @@ const COD_VREME = {
    85,86: { text: "Averse de ninsoare", icoana:"🌨️"},
    95,97: { text: "Furtuna", icoana:"⛈️"},
    0: { text: "Furtuna cu grindina", icoana:"⛈️"},
-   100: {text: "Necunoscut", icoana:"❓"}
 };
+
+function vremeDinCod(cod) {
+   return COD_VREME[cod] ?? {
+      text: "Necunoscut",
+      icoana:"❓"
+   };
+}
+
+function deseneazaAzi(oras,prognoza) {
+   const vreme = vremeDinCod(prognoza,cod);
+
+   document.querySelector("#oras").textContent = oras;
+   document.querySelector("#data").textContent = prognoza.data;
+   document.querySelector("#icoana").textContent = vreme.icoana;
+   document.querySelector("#temperatura").textContent = prognoza.temp + "C";
+   document.querySelector("#descriere").textContent = vreme.text;
+   document.querySelector("#min").textContent = prognoza.min + "C";
+   document.querySelector("#max").textContent = prognoza.max + "C";
+
+   function deseneazaZile(zile)
    
    
    
