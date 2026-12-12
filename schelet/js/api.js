@@ -17,3 +17,40 @@
 
    Test în Console (F12): await cautaOras("Cluj")  și  await cautaOras("xqzxqz")
    ============================================================ */
+
+
+async function aduJson(adresa) {
+      const raspunsServer = await fetch(adresa);
+
+      if (!raspunsServer.ok) {
+            return null;
+      }
+      
+      const obiectPrimit = await raspunsServer.json();
+      
+      return obiectPrimit;
+}
+
+async function cautaOras(nume) {
+
+      const adresaGeocode = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(nume) + "&count=1&language=ro";
+
+      const rezultatGeo = await aduJson(adresaGeocode);
+
+      if (rezultatGeo === null) {
+            return null;
+      }
+
+      if (!rezultatGeo.results) {
+            return null;
+      }      
+
+      const orasGasit = rezultatGeo.results[0];
+
+      return {
+            nume: orasGasit.name,
+            tara: orasGasit.country,
+            lat: orasGasit.latitude,
+            lon: orasGasit.longitude
+      };
+}
