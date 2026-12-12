@@ -18,3 +18,28 @@
        Dacă nu primește nicio listă, folosește toate orașele recente
        (ajută operatorul ??)
    ============================================================ */
+const COD_VREME = {
+   0: { text: "Cer senin", icoana:"☀️"},
+   1: { text: "Mai mult senin", icoana:"🌤️"},
+   2: { text: "Partial noros", icoana:"⛅"},
+   3: { text: "Noros", icoana:"☁️"},
+   45: { text: "Ceata", icoana:"🌫️"},
+   48: { text: "Ceata", icoana:"🌫️"},
+   51,53,55: { text: "Burnita", icoana:"🌦️"},
+   53,57: { text: "Burnita inghetata", icoana:"🌧️"},
+   61,63: { text: "Ploaie", icoana:"🌧️"},
+   65: { text: "Ploaie puternica", icoana:"🌧️"},
+   66,67: { text: "Ploaie inghetata", icoana:"🌧️"},
+   71,73: { text: "Ninsoare", icoana:"🌨️"},
+   75: { text: "Ninsoare puternica", icoana:"❄️"},
+   77: { text: "Ninsoare marunta", icoana:"🌨️"},
+   80,81: { text: "Averse", icoana:"🌦️"},
+   82: { text: "Averse puternice", icoana:"⛈️"},
+   85,86: { text: "Averse de ninsoare", icoana:"🌨️"},
+   95,97: { text: "Furtuna", icoana:"⛈️"},
+   0: { text: "Furtuna cu grindina", icoana:"⛈️"},
+   100: {text: "Necunoscut", icoana:"❓"}
+};
+   
+   
+   
