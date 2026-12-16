@@ -2,19 +2,19 @@
    PERSOANA 1: header, formular, mesaje, footer
 
    Etapa 2 · stilul pentru telefon (mobile-first):
-   [ ] header cu fundal închis și text deschis
-   [ ] logo-ul, apoi formularul, unul sub altul
-   [ ] formularul pe un rând: câmpul ia tot spațiul liber, butonul rămâne la dreapta (display: flex)
-   [ ] eticheta (label) rămâne în HTML, dar o ascunzi din vedere:
+   [x] header cu fundal închis și text deschis
+   [x] logo-ul, apoi formularul, unul sub altul
+   [x] formularul pe un rând: câmpul ia tot spațiul liber, butonul rămâne la dreapta (display: flex)
+   [x] eticheta (label) rămâne în HTML, dar o ascunzi din vedere:
        position: absolute; width: 1px; height: 1px; overflow: hidden
-   [ ] câmpul de text și butonul: padding, colțuri rotunjite, buton coral
-   [ ] butonul se schimbă când treci cu mouse-ul peste el (:hover)
-   [ ] mesajul de eroare și cel de stare: culori diferite, ca să se deosebească
-   [ ] footer centrat, cu text mic și discret
+   [x] câmpul de text și butonul: padding, colțuri rotunjite, buton coral
+   [x] butonul se schimbă când treci cu mouse-ul peste el (:hover)
+   [x] mesajul de eroare și cel de stare: culori diferite, ca să se deosebească
+   [x] footer centrat, cu text mic și discret
 
    Etapa 3 · ecran lat, @media (min-width: 700px):
-   [ ] logo-ul și formularul pe același rând, formularul în dreapta (flex-direction: row)
-   [ ] formularul are o lățime fixă, de aproximativ 420px
+   [x] logo-ul și formularul pe același rând, formularul în dreapta (flex-direction: row)
+   [x] formularul are o lățime fixă, de aproximativ 420px
 
    Sesiunea 24 · orașele recente și filtrul:
    [ ] stil de pastilă pentru butoanele din #recente (.recent): margine rotunjită, hover cu accent
@@ -35,18 +35,26 @@ header {
   color: white;
   align-items: center;
 }
+label{
+    position: absolute; width: 1px; height: 1px; overflow: hidden
+}
 
 header button {
     background-color: var(--culoare-accent);
     margin: 15px 2px 15px 2px;
-    border-radius: 4px;
+    border-radius: 12px;
     color: white;
     padding: 9px;
+    width: 24%;
+}
+header button:hover{
+    background-color:rgb(199, 109, 6)
 }
 .logo-input{
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    padding:3% 5% 5px 5%;
+    padding:3% 5% 0px 5%;
     
 
 }
@@ -57,4 +65,40 @@ display: flex;
     margin:15px 2px 15px 2px;
    
 
+}
+.cauta-text{
+    padding: 0px 5% 5px 5%;
+    color: var(--culoare-text-slab);
+}
+.sub-input{
+    display: flex;
+}
+.stare{
+    position: relative;
+}
+#camp-oras{
+    width: 70%;
+}
+
+footer{
+    text-align: center;
+    padding: 5px;
+    color: var(--culoare-text-slab);
+}
+.eroare{
+    color: var(--culoare-accent);
+    /* position: absolute; */
+    overflow: hidden
+}
+.stare{
+    color: var(--culoare-cer);
+    /* position: absolute; */
+}
+@media (min-width: 700px){
+    .logo-input{
+        flex-direction: row;
+    }
+    .input-header{
+        width:420px;
+    }
 }
