@@ -19,46 +19,99 @@
        (ajută operatorul ??)
    ============================================================ */
 const COD_VREME = {
-   0: { text: "Cer senin", icoana:"☀️"},
-   1: { text: "Mai mult senin", icoana:"🌤️"},
-   2: { text: "Partial noros", icoana:"⛅"},
-   3: { text: "Noros", icoana:"☁️"},
-   45: { text: "Ceata", icoana:"🌫️"},
-   48: { text: "Ceata", icoana:"🌫️"},
-   51,53,55: { text: "Burnita", icoana:"🌦️"},
-   53,57: { text: "Burnita inghetata", icoana:"🌧️"},
-   61,63: { text: "Ploaie", icoana:"🌧️"},
-   65: { text: "Ploaie puternica", icoana:"🌧️"},
-   66,67: { text: "Ploaie inghetata", icoana:"🌧️"},
-   71,73: { text: "Ninsoare", icoana:"🌨️"},
-   75: { text: "Ninsoare puternica", icoana:"❄️"},
-   77: { text: "Ninsoare marunta", icoana:"🌨️"},
-   80,81: { text: "Averse", icoana:"🌦️"},
-   82: { text: "Averse puternice", icoana:"⛈️"},
-   85,86: { text: "Averse de ninsoare", icoana:"🌨️"},
-   95,97: { text: "Furtuna", icoana:"⛈️"},
-   0: { text: "Furtuna cu grindina", icoana:"⛈️"},
+  0: { text: "Cer senin", icoana: "☀️" },
+  1: { text: "Mai mult senin", icoana: "🌤️" },
+  2: { text: "Partial noros", icoana: "⛅" },
+  3: { text: "Noros", icoana: "☁️" },
+  45: { text: "Ceata", icoana: "🌫️" },
+  48: { text: "Ceata", icoana: "🌫️" },
+  51: { text: "Burnita", icoana: "🌦️" },
+  53: { text: "Burnita", icoana: "🌦️" },
+  55: { text: "Burnita", icoana: "🌦️" },
+  53: { text: "Burnita inghetata", icoana: "🌧️" },
+  57: { text: "Burnita inghetata", icoana: "🌧️" },
+  61: { text: "Ploaie", icoana: "🌧️" },
+  63: { text: "Ploaie", icoana: "🌧️" },
+  65: { text: "Ploaie puternica", icoana: "🌧️" },
+  66: { text: "Ploaie inghetata", icoana: "🌧️" },
+  67: { text: "Ploaie inghetata", icoana: "🌧️" },
+  71: { text: "Ninsoare", icoana: "🌨️" },
+  73: { text: "Ninsoare", icoana: "🌨️" },
+  75: { text: "Ninsoare puternica", icoana: "❄️" },
+  77: { text: "Ninsoare marunta", icoana: "🌨️" },
+  80: { text: "Averse", icoana: "🌦️" },
+  81: { text: "Averse", icoana: "🌦️" },
+  82: { text: "Averse puternice", icoana: "⛈️" },
+  85: { text: "Averse de ninsoare", icoana: "🌨️" },
+  86: { text: "Averse de ninsoare", icoana: "🌨️" },
+  95: { text: "Furtuna", icoana: "⛈️" },
+  97: { text: "Furtuna", icoana: "⛈️" },
+  96: { text: "Furtuna cu grindina", icoana: "⛈️" },
+  99: { text: "Furtuna cu grindina", icoana: "⛈️" },
 };
 
 function vremeDinCod(cod) {
-   return COD_VREME[cod] ?? {
+  return (
+    COD_VREME[cod] ?? {
       text: "Necunoscut",
-      icoana:"❓"
-   };
+      icoana: "❓",
+    }
+  );
 }
 
-function deseneazaAzi(oras,prognoza) {
-   const vreme = vremeDinCod(prognoza,cod);
+function deseneazaAzi(oras, prognoza) {
+  const vreme = vremeDinCod(prognoza.acum.cod);
+  const azi = prognoza.zile[0];
 
-   document.querySelector("#oras").textContent = oras;
-   document.querySelector("#data").textContent = prognoza.data;
-   document.querySelector("#icoana").textContent = vreme.icoana;
-   document.querySelector("#temperatura").textContent = prognoza.temp + "C";
-   document.querySelector("#descriere").textContent = vreme.text;
-   document.querySelector("#min").textContent = prognoza.min + "C";
-   document.querySelector("#max").textContent = prognoza.max + "C";
+  document.querySelector("#azi-oras").textContent = oras;
+  document.querySelector("#azi-data").textContent = azi.data;
+  document.querySelector("#azi-icoana").textContent = vreme.icoana;
+  document.querySelector("#azi-temp").textContent = prognoza.acum.temp + "°C";
+  document.querySelector("#azi-descriere").textContent = vreme.text;
+  document.querySelector("#azi-min").textContent = azi.min + "°C";
+  document.querySelector("#azi-max").textContent = azi.max + "°C";
+}
 
-   function deseneazaZile(zile)
-   
-   
-   
+function deseneazaZile(zile) {
+  const container = document.querySelector("#zile");
+
+  container.textContent = "";
+
+  const urmatoareleZile = zile.slice(1);
+
+  urmatoareleZile.forEach((zi) => {
+    const card = document.createElement("div");
+    card.classList.add("card-zi");
+
+    const numeZi = document.createElement("h3");
+    const data = new Date(zi.data);
+
+    numeZi.textContent = data
+      .toLocaleDateString("ro-RO", {
+        weekday: "short",
+        timeZone: "UTC",
+      })
+      .replace(".", "");
+
+    const vreme = vremeDinCod(zi.cod);
+    const iconita = document.createElement("p");
+    iconita.classList.add("iconita");
+    iconita.textContent = vreme.icoana;
+    iconita.setAttribute("role", "img");
+    iconita.setAttribute("aria-label", vreme.text);
+
+    const temperaturi = document.createElement("p");
+
+    const maxim = document.createElement("strong");
+    maxim.classList.add("maxim");
+    maxim.textContent = `${zi.max}°`;
+
+    const minim = document.createElement("span");
+    minim.classList.add("minim");
+    minim.textContent = `${zi.min}°`;
+
+    temperaturi.append(maxim, minim);
+    card.append(numeZi, iconita, temperaturi);
+    container.append(card);
+  });
+}
