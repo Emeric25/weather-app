@@ -38,8 +38,32 @@
        Nu uita: footerul de mai jos e tot al tău.
        ============================================================ -->
   <header>
-      <p id="eroare-oras"></p>
-      <p id="stare"></p>
+    <div class="logo-input">
+      <a href="index.html"> <h2>☁️ Vremea</h2></a>
+      <form method="get" id="formular-oras">
+        <label>
+          label:
+        </label>
+          <div class="input-header">
+          <input placeholder="Ex: Cluj-Napoca" id="camp-oras"> 
+                <button>
+                <p>Cauta</p>
+                </button>
+        </div>
+        
+        
+      </form>
+
+      
+    </div >
+    <div class="sub-input">
+    <p class="cauta-text">
+      Scrie un oras si apasa "Cauta"
+     
+    </p>
+    <p id="eroare-oras" class="eroare"> inavlid</p>
+    <p id="stare" class="stare">afiseaza</p>
+  </div>
   </header>
 
   <main class="continut">
@@ -131,7 +155,7 @@
 
   <!-- PERSOANA 1: footerul (o linie cu sursa datelor și numele proiectului) -->
   <footer>
-
+    <p>Date :Open-Meteo.com * Proiect echipa , IT School 2026</p>
   </footer>
 
 </body>
