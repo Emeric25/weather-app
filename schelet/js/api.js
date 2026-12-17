@@ -59,7 +59,7 @@ async function aduPrognoza(lat, lon) {
 
       const adresaVreme = "https://api.open-meteo.com/v1/forecast?"
             + "latitude=" + lat
-            + "longitude=" + lon
+            + "&longitude=" + lon
             + "&current=temperature_2m,weather_code"
             + "&daily=temperature_2m_max,temperature_2m_min,weather_code"
             + "&timezone=auto"
@@ -73,7 +73,7 @@ async function aduPrognoza(lat, lon) {
 
       const listaZile = [];
 
-      for (let i = 0; i < rezultatVreme.daily.length; i++) {
+      for (let i = 0; i < rezultatVreme.daily.time.length; i++) {
             listaZile.push({
                   data: rezultatVreme.daily.time[i],
                   max: Math.round(rezultatVreme.daily.temperature_2m_max[i]),

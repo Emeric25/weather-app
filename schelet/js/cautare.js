@@ -18,3 +18,43 @@
        apoi arataFiltru() (Persoana 1) și arataCeaMaiCalda() (tu)
    [ ] după ce a mers, salvează orașul (salveazaOras) și redesenează butoanele (deseneazaRecente)
    ============================================================ */
+
+   let ultimulOras = null;
+   let ultimaPrognoza = null;
+
+   async function cautaVremea(text) {
+    try {
+        arataStare("Se incarca...");
+
+        const orasGasit = await cautaOras(text);
+
+        if (orasGasit === null) {
+            arataStare("Nu am gasit orasul.");
+            return;
+        }
+
+        const prognozaPrimita = await aduPrognoza(orasGasit.lat, orasGasit.lon);
+
+        if (prognozaPrimita = null) {
+            arataStare("Serverul de vreme nu raspunde.");
+            return;
+        }
+
+        ultimulOras = orasGasit;
+        ultimaPrognoza = prognozaPrimita;
+
+        arataInUnitate();
+        arataFiltru();
+        arataCeaMaiCalda();
+
+        salveazaOras(orasGasit.nume);
+
+        deseneazaRecente();
+
+        arataStare("");
+    }   catch (eroarePrinsa) {
+        arataStare("Nu merge conexiunea la internet.");
+
+        console.error(eroarePrinsa);
+    }
+   }
