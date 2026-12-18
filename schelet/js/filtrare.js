@@ -24,3 +24,46 @@
    Test în Console (F12), cu date scrise de mână:
      filtreazaZile([{ data: "2026-11-25", max: 12, min: 5, cod: 61 }], "ploaie")
    ============================================================ */
+function filtreazaZile(zile, tip) {
+  if (tip === "ploaie") {
+    const coduriPloaie = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82];
+    return zile.filter((zi) => coduriPloaie.includes(zi.cod));
+  }
+
+  if (tip === "calde") {
+    return zile.filter((zi) => zi.max >= 10);
+  }
+
+  return zile.slice();
+}
+
+function arataFiltru() {
+  const select = document.querySelector("#filtru-zile");
+  const rezultat = document.querySelector("#rezultat-filtru");
+
+  if (ultimaPrognoza === null) {
+    rezultat.textContent = "Nicio zi.";
+    return;
+  }
+
+  const zileFiltrate = filtreazaZile(
+    ultimaPrognoza.zile.slice(1),
+    select.value
+  );
+
+  if (zileFiltrate.length === 0) {
+    rezultat.textContent = "Nicio zi.";
+    return;
+  }
+
+  rezultat.textContent = zileFiltrate
+    .map((zi) =>
+      new Date(zi.data).toLocaleDateString("ro-RO", {
+        weekday: "short",
+        timeZone: "UTC",
+      }).replace(".", "")
+    )
+    .join(", ");
+}
+
+document.querySelector("#filtru-zile").addEventListener("change", arataFiltru);
