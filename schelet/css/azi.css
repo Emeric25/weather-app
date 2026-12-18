@@ -72,6 +72,12 @@
       color: var(--culoare-text-slab);
    }
 
+   #cea-mai-calda {
+      font-weight: 700;
+      color: var(--culoare-accent);
+      margin-top: 12px;
+   }
+
    /* Laptop */
 
    @media (min-width: 700px) {
