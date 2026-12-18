@@ -27,78 +27,151 @@ header {
     background-color: var(--culoare-text);
     color: white;
     margin-top: 0px;
+}
 
-}
- header a {
+header a {
     display: flex;
-  text-decoration: none;
-  color: white;
-  align-items: center;
+    text-decoration: none;
+    color: white;
+    align-items: center;
 }
-label{
-    position: absolute; width: 1px; height: 1px; overflow: hidden
+
+header label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 header button {
     background-color: var(--culoare-accent);
-    margin: 15px 2px 15px 2px;
+    margin: 15px 0 15px 8px;
     border-radius: 12px;
     color: white;
     padding: 9px;
-    width: 24%;
+    border: 0;
+    width: 90px;
 }
-header button:hover{
-    background-color:rgb(199, 109, 6)
+
+header button:hover {
+    background-color: rgb(199, 109, 6);
 }
-.logo-input{
+
+.logo-input {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding:3% 5% 0px 5%;
-    
+    padding: 16px 16px 0;
+}
 
+#formular-oras {
+    width: 100%;
 }
-.input-header{
-display: flex;
-}
-.input-header input{
-    margin:15px 2px 15px 2px;
-   
 
-}
-.cauta-text{
-    padding: 0px 5% 5px 5%;
-    color: var(--culoare-text-slab);
-}
-.sub-input{
+.input-header {
     display: flex;
 }
-.stare{
-    position: relative;
-}
-#camp-oras{
-    width: 70%;
+
+.input-header input {
+    flex: 1;
+    min-width: 0;
+    margin: 15px 0;
+    padding: 9px 12px;
+    border: 1px solid var(--culoare-bordura);
+    border-radius: 12px;
 }
 
-footer{
+.sub-input {
+    display: flex;
+    flex-direction: column;
+    min-height: 48px;
+    padding: 0 16px 12px;
+}
+
+.header-extra {
+    padding: 0 16px 16px;
+}
+
+#recente {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+button.recent {
+    width: auto;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid var(--culoare-bordura);
+    background-color: transparent;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+button.recent:hover {
+    border-color: var(--culoare-accent);
+    color: var(--culoare-accent);
+}
+
+.filtru-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: white;
+}
+
+.filtru-header label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+}
+
+.filtru-header select {
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+#rezultat-filtru {
+    font-weight: 700;
+}
+
+#camp-oras {
+    width: auto;
+}
+
+footer {
     text-align: center;
     padding: 5px;
     color: var(--culoare-text-slab);
 }
-.eroare{
-    color: var(--culoare-accent);
-    /* position: absolute; */
-    overflow: hidden
+
+.eroare {
+    color: var(--culoare-eroare);
 }
-.stare{
-    color: var(--culoare-cer);
-    /* position: absolute; */
+
+.stare {
+    color: #c9c5c4;
 }
-@media (min-width: 700px){
-    .logo-input{
+
+@media (min-width: 700px) {
+    .logo-input {
         flex-direction: row;
+        align-items: center;
+        padding: 16px 24px 0;
     }
-    .input-header{
-        width:420px;
+
+    #formular-oras {
+        width: 420px;
+    }
+
+    .sub-input {
+        padding: 0 24px 12px;
+    }
+
+    .header-extra {
+        padding: 0 24px 16px;
     }
 }
