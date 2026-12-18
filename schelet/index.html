@@ -39,26 +39,30 @@
        ============================================================ -->
   <header>
     <div class="logo-input">
-      <a href="index.html"> <h2>☁️ Vremea</h2></a>
+      <a href="index.html"><h2>☁️ Vremea</h2></a>
       <form method="get" id="formular-oras">
-        <label>
-          label:
-        </label>
-          <div class="input-header">
-          <input placeholder="Ex: Cluj-Napoca" id="camp-oras"> 
-                <button>
-                <p>Cauta</p>
-                </button>
+        <label for="camp-oras">Oraș</label>
+        <div class="input-header">
+          <input type="text" id="camp-oras" name="oras" placeholder="Ex: Cluj-Napoca">
+          <button type="submit">Caută</button>
         </div>
       </form>
-    </div >
-
+    </div>
     <div class="sub-input">
-      <p class="cauta-text">
-        Scrie un oras si apasa "Cauta"
-      </p>
-      <p id="eroare-oras" class="eroare">invalid</p>
-      <p id="stare" class="stare">afiseaza</p>
+      <p id="stare" class="stare">Scrie un oraș și apasă „Caută”.</p>
+      <p id="eroare-oras" class="eroare"></p>
+    </div>
+    <div class="header-extra">
+      <div id="recente" aria-label="Orașe recente"></div>
+      <div class="filtru-header">
+        <label for="filtru-zile">Filtrează zilele</label>
+        <select id="filtru-zile">
+          <option value="toate">Toate zilele</option>
+          <option value="ploaie">Cu ploaie</option>
+          <option value="calde">Cu maxim de cel puțin 10°C</option>
+        </select>
+        <span id="rezultat-filtru"></span>
+      </div>
     </div>
   </header>
 
@@ -87,6 +91,7 @@
       <p class="azi-minmax">
         Minim <span id="azi-min">-1°</span> · Maxim <span id="azi-max">4°</span>
       </p>
+      <p id="cea-mai-calda"></p>
 
       <p id="cea-mai-calda"></p>
     </section>
@@ -101,7 +106,10 @@
          Sesiunea 24 (mai târziu): unitate (butonul °C / °F)
          ============================================================ -->
      <section id="prognoza">
-        <h2>Următoarele 5 zile</h2>
+        <div class="prognoza-titlu">
+          <h2>Următoarele 5 zile</h2>
+          <button id="unitate" type="button">Afișează în °F</button>
+        </div>
 
         <!--------------------- Carduri prognoza--------------------->
         <div id="zile">
@@ -146,7 +154,6 @@
           </div>
         </div>
       </section>
-
   </main>
 
   <!-- PERSOANA 1: footerul (o linie cu sursa datelor și numele proiectului) -->

@@ -35,7 +35,7 @@
 
         const prognozaPrimita = await aduPrognoza(orasGasit.lat, orasGasit.lon);
 
-        if (prognozaPrimita = null) {
+        if (prognozaPrimita === null) {
             arataStare("Serverul de vreme nu raspunde.");
             return;
         }

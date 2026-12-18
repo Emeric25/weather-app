@@ -10,10 +10,10 @@
    [x] arataCeaMaiCalda()
          scrie în #cea-mai-calda un text ca „Cea mai caldă zi: joi, 6°C”
          (ultimaPrognoza.zile e array-ul; numele zilei îl faci cu toLocaleDateString, ca în randare.js)
-   [ ] cautaInRecente(text)
+   [x] cautaInRecente(text)
          întoarce orașele recente care CONȚIN textul scris, fără să conteze literele mari / mici
          (ajută citesteOraseRecente, toLowerCase, filter și includes)
-   [ ] cât scrii în câmpul de oraș (evenimentul "input"), arată doar orașele recente găsite:
+   [x] cât scrii în câmpul de oraș (evenimentul "input"), arată doar orașele recente găsite:
          deseneazaRecente(cautaInRecente(...))
 
    În index.html (în <section id="azi">): un <p id="cea-mai-calda">.
