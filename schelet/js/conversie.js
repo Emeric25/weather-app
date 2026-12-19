@@ -19,3 +19,57 @@
    Test în Console (F12):
      inFahrenheit([{ data: "2026-11-25", max: 10, min: 0, cod: 3 }])   // max trebuie să fie 50
    ============================================================ */
+///
+function celsiusInFahrenheit(grade) {
+  return Math.round((grade * 9) / 5 + 32);
+}
+
+function inFahrenheit(zile) {
+  return zile.map(function (zi) {
+    return {
+      data: zi.data,
+      max: celsiusInFahrenheit(zi.max),
+      min: celsiusInFahrenheit(zi.min),
+      cod: zi.cod,
+    };
+  });
+}
+let unitate = "C";
+
+function arataInUnitate() {
+  if (!ultimaPrognoza) {
+    return;
+  }
+
+  const oras = document.querySelector("#azi-oras").textContent;
+
+  let prognoza = ultimaPrognoza;
+
+  if (unitate === "F") {
+    prognoza = {
+      acum: {
+        temp: celsiusInFahrenheit(ultimaPrognoza.acum.temp),
+        cod: ultimaPrognoza.acum.cod,
+      },
+      zile: inFahrenheit(ultimaPrognoza.zile),
+    };
+  }
+
+  deseneazaAzi(oras, prognoza);
+  deseneazaZile(prognoza.zile);
+}
+
+////Buton ArataUnitate
+const butonUnitate = document.querySelector("#unitate");
+
+butonUnitate.addEventListener("click", function () {
+  if (unitate === "C") {
+    unitate = "F";
+    butonUnitate.textContent = "°C";
+  } else {
+    unitate = "C";
+    butonUnitate.textContent = "°F";
+  }
+
+  arataInUnitate();
+});

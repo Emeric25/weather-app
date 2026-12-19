@@ -28,7 +28,7 @@ const COD_VREME = {
   51: { text: "Burnita", icoana: "🌦️" },
   53: { text: "Burnita", icoana: "🌦️" },
   55: { text: "Burnita", icoana: "🌦️" },
-  53: { text: "Burnita inghetata", icoana: "🌧️" },
+  56: { text: "Burnita inghetata", icoana: "🌧️" },
   57: { text: "Burnita inghetata", icoana: "🌧️" },
   61: { text: "Ploaie", icoana: "🌧️" },
   63: { text: "Ploaie", icoana: "🌧️" },
@@ -113,5 +113,26 @@ function deseneazaZile(zile) {
     temperaturi.append(maxim, minim);
     card.append(numeZi, iconita, temperaturi);
     container.append(card);
+  });
+}
+
+//Sesiunea 24
+
+function deseneazaRecente(orase) {
+  const recente = document.querySelector("#recente");
+
+  recente.innerHTML = "";
+
+  const lista = orase ?? citesteOraseRecente();
+
+  lista.forEach(function (oras) {
+    const buton = document.createElement("button");
+
+    buton.type = "button";
+    buton.className = "recent";
+    buton.dataset.oras = oras;
+    buton.textContent = oras;
+
+    recente.appendChild(buton);
   });
 }
